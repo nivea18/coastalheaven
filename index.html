@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coastal Heaven</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css"> 
+</head>
+<body>
+    
+    <header>
+         <a href="index.html"><img src="images.2/logooo.png" alt=""></a> 
+        <div class="menu-btn"></div>
+        <div class="navigation">
+            <div class="navigation-items">
+                <a href="home.html">HOME</a>
+                 <a href="about.html">ABOUT</a>
+                  <a href="explore.html">EXPLORE</a>
+                    <a href="contact.html">CONTACT</a>
+                      <a href="insight.html">INSIGHT</a>
+            </div>
+        </div>
+    </header>
+    
+    <section class="home">
+        <video class="video-slide active" src="https://www.pexels.com/pt-br/download/video/4611808/" autoplay muted loop></video>
+
+        <div class="content active">
+            <h1>Coastal <br><span>Heaven</span></h1>
+            <p>Welcome to Coastal Heaven! a place where golden sands meet turquoise waters and every sunrise feels like a new beginning. Here, you can breathe in the ocean breeze, explore hidden beaches, and let time slow down while you enjoy the beauty of the coast. Whether you seek adventure, peace, or just a moment of escape, Coastal Heaven is your perfect getaway.</p>
+            <a href="about.html">Read More</a>
+        </div>
+      
+
+        <div class="media-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+             <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <div class="slider-navigation">
+            <div class="nav-btn active"></div>
+             <div class="nav-btn"></div>
+              <div class="nav-btn"></div>
+               <div class="nav-btn"></div>
+                <div class="nav-btn"></div>
+        </div>
+
+    </section>
+
+   <script type="text/javascript">
+        const menuBtn = document.querySelector(".menu-btn")
+        const navigation = document.querySelector(".navigation")
+
+
+        menuBtn.addEventListener("click", () => {
+            menuBtn.classList.toggle("active");
+            navigation.classList.toggle("active");
+        })
+
+
+    </script>
+
+
+</body>
+</html>

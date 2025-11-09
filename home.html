@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOME</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css"> 
+     <!--bootstrap-icons-->
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+       <!--fim-bootstrap-icons-->
+</head>
+<body>
+     <header class="cabecalho-navegacao">
+        <a href="index.html"><img src="images.2/logooo.png" alt=""></a> 
+        <div class="menu-btn"></div>
+        <div class="navigation">
+            <div class="navigation-items">
+                <a href="home.html">HOME</a>
+                 <a href="about.html">ABOUT</a>
+                  <a href="explore.html">EXPLORE</a>
+                    <a href="contact.html">CONTACT</a>
+                         <a href="insight.html">INSIGHT</a>
+            </div>
+        </div>
+    </header>
+  
+    <main class="container-home">
+        
+        <section class="secao-destaque catalogo">
+            <img src="https://www.svgrepo.com/show/282387/maps-and-flags-pin.svg" alt="" width="100">
+            <h2>The Atlas</h2>
+            <p>Browse our catalog of over 500 beach destinations, and choose by country and state.</p>
+            
+            <div class="busca-ilhas">
+            <input type="text" id="inputBuscaIlhas" placeholder="Search for an island...">
+            <button id="botaoBusca" class="botao primario">Search</button> 
+            </div>
+
+            <ul id="listaIlhas" class="lista-ilhas">
+                </ul>
+            <p class="nota-atlas">Click on an island to learn more!</p>
+        </section>
+
+        <section class="secao-destaque insight">
+            <img src="https://www.svgrepo.com/show/276620/review.svg" alt="" width="100">
+            <h2>The Insight</h2>
+            <p>Access exclusive travel guides, and authentic reviews from the traveler community.</p>
+            <a href="insight.html" class="botao secundario">Read Guides & Reviews</a>
+        </section>
+
+        <section class="secao-destaque journey">
+            <img src="https://www.svgrepo.com/show/476944/travel.svg" alt="" width="100">
+            <h2>The Journey</h2>
+            <p>Connect directly with trusted local partners to easily book flights, accommodations, and experiences.</p>
+            <a href="contact.html" class="botao primario">Book Your Trip</a>
+        </section>
+
+    </main>
+
+
+<script>
+    // Lista de 500 ilhas (exemplo)
+    const ilhas = [
+        "Bora Bora", "Maui", "Fiji", "Maldives", "Santorini", "Palawan", "Bali", 
+        "Kauai", "Tahiti", "Mykonos", "Capri", "Ibiza", "Zanzibar", "Seychelles",
+        "Mauritius", "Ko Phi Phi", "Cozumel", "Galapagos", "Majorca", "Sardinia",
+        "Sicily", "Crete", "Rhodes", "Corfu", "Zakynthos", "Mallorca", "Minorca",
+        "Elba", "Ischia", "Procida", "Aeolian Islands", "Dodecanese Islands", "Cyclades",
+        "Ionian Islands", "Canary Islands", "Azores", "Madeira", "Channel Islands",
+        "Isle of Man", "Isle of Wight", "Skye", "Lewis and Harris", "Orkney", "Shetland",
+        "Faroe Islands", "Greenland", "Iceland", "Spitsbergen", "Easter Island",
+        "Saint Lucia", "Aruba", "Kauai", "Maui", "Oahu", "São Miguel", "Fernando de Noronha"
+    ];
+
+    const listaIlhasElement = document.getElementById('listaIlhas');
+    const inputBuscaIlhas = document.getElementById('inputBuscaIlhas');
+    const botaoBusca = document.getElementById('botaoBusca'); // Pega o novo ID do botão
+
+    // Função para redirecionar para a pesquisa no Google
+    function irParaPesquisa(termo) {
+        if (termo.trim() !== '') {
+            // Abre uma nova aba com a busca no Google
+            window.open(`https://www.google.com/search?q=${encodeURIComponent(termo + " island travel guide")}`, '_blank');
+        }
+    }
+    
+    // Função principal para construir e exibir a lista (mantida)
+    function exibirIlhas(listaDeIlhas) {
+        listaIlhasElement.innerHTML = ''; 
+        
+        if (listaDeIlhas.length === 0) {
+            const li = document.createElement('li');
+            li.textContent = "Nenhuma ilha encontrada. Tente um termo diferente.";
+            li.style.textAlign = 'center';
+            li.style.cursor = 'default';
+            li.style.backgroundColor = '#fff3cd'; 
+            listaIlhasElement.appendChild(li);
+            return;
+        }
+
+        listaDeIlhas.forEach(ilha => {
+            const li = document.createElement('li');
+            li.textContent = ilha;
+            li.onclick = () => {
+                // Redireciona para uma busca no Google sobre a ilha ao clicar no item da lista
+                irParaPesquisa(ilha);
+            };
+            listaIlhasElement.appendChild(li);
+        });
+    }
+
+    // Função para filtrar a lista VISUALMENTE (ao digitar)
+    function filtrarIlhas() {
+        const termoBusca = inputBuscaIlhas.value.toLowerCase().trim();
+        
+        if (termoBusca === '') {
+            exibirIlhas(ilhas);
+            return;
+        }
+
+        const ilhasFiltradas = ilhas.filter(ilha => 
+            ilha.toLowerCase().includes(termoBusca)
+        );
+        
+        exibirIlhas(ilhasFiltradas);
+    }
+
+    // EVENT LISTENERS 🚀
+    
+    // 1. AÇÃO DO BOTÃO 'SEARCH' (REDIRECIONAMENTO)
+    if (botaoBusca) {
+        botaoBusca.addEventListener('click', () => {
+            irParaPesquisa(inputBuscaIlhas.value); // Redireciona com o texto digitado
+        });
+    }
+
+    // 2. FILTRO VISUAL AO DIGITAR (mantido)
+    inputBuscaIlhas.addEventListener('keyup', filtrarIlhas);
+
+    // 3. PERMITE BUSCAR AO APERTAR 'ENTER' NO CAMPO DE TEXTO
+    inputBuscaIlhas.addEventListener('keypress', (event) => {
+        if (event.key === 'Enter') {
+            event.preventDefault(); // Impede o envio de formulários (se estiver em um form)
+            irParaPesquisa(inputBuscaIlhas.value); // Redireciona com o texto digitado
+        }
+    });
+
+    // Exibe todas as ilhas na carga inicial da página
+    exibirIlhas(ilhas);
+
+</script>
+
+  <footer>
+        <div class="container-foot">
+            <p>&copy; 2025 Coastal Heaven. All rights reserved.</p>
+        </div>
+    </footer>
+     
+
+     <script type="text/javascript">
+        const menuBtn = document.querySelector(".menu-btn")
+        const navigation = document.querySelector(".navigation")
+
+
+        menuBtn.addEventListener("click", () => {
+            menuBtn.classList.toggle("active");
+            navigation.classList.toggle("active");
+        })
+
+
+    </script>
+
+</body>
+</html>

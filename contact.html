@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONTACT</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+     
+    <header>
+      <a href="index.html"><img src="images.2/logooo.png" alt=""></a> 
+        <div class="menu-btn"></div>
+        <div class="navigation">
+            <div class="navigation-items">
+                <a href="home.html">HOME</a>
+                 <a href="about.html">ABOUT</a>
+                  <a href="explore.html">EXPLORE</a>
+                    <a href="contact.html">CONTACT</a>
+                     <a href="insight.html">INSIGHT</a>
+            </div>
+        </div>
+    </header>
+    <section class="home-2"></section>
+    <main>
+        
+        <section class="contact-hero-banner">
+            <div class="site-container">
+                <div class="hero-content-contact">
+                    <h1>Let's Connect</h1>
+                    <p class="subtitle-connect">We're here to help you start your perfect coastal journey. Reach out to our team or connect with our partners.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="company-reachout">
+            <div class="site-container">
+                <h2>Our Direct Channels</h2>
+                <p class="reachout-description">The fastest way to reach the Coastal Heaven team.</p>
+                
+                <div class="reachout-grid">
+                    
+                    <div class="channel-card">
+                        <i class="fas fa-envelope channel-icon"></i>
+                        <h3>Customer Support</h3>
+                        <p>Need help with bookings or general inquiries?</p>
+                        <a href="mailto:support@coastalheavens.com" class="channel-link">support@coastalheavens.com</a>
+                    </div>
+                    
+                    <div class="channel-card social-card">
+                        <i class="fas fa-share-alt channel-icon"></i>
+                        <h3>Follow Our Journey</h3>
+                        <p>Join our community for daily inspiration and news.</p>
+                        <div class="social-links-wrapper">
+                            <a href="https://www.instagram.com/coastalheaven" target="_blank" class="social-icon-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/coastalheaven" target="_blank" class="social-icon-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.youtube.com/coastalheaven" target="_blank" class="social-icon-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <section class="partner-journey">
+            <div class="site-container">
+                <h2>The Journey</h2>
+                <p class="journey-subtitle">Connect directly with trusted local partners to easily book flights, accommodations, and experiences.</p>
+
+                <div id="partners-container" class="partners-grid">
+                    </div>
+                
+                <div class="journey-cta">
+                    <p>Ready to turn your island dream into reality?</p>
+                    <a href="#" class="cta-partner-button">Start Planning Now</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="site-container">
+            <p>&copy; 2025 Coastal Heaven. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dados fictícios dos parceiros de viagem
+        const partnersData = [
+            {
+                name: "Isabelle Travel",
+                role: "Flight & Visa Specialist",
+                island_focus: "Europe & Caribbean",
+                contact_link: "#", // Link fictício
+                description: "Expert in finding the best flight deals and managing complex visa requirements."
+            },
+            {
+                name: "Aki's Stays",
+                role: "Local Accommodation Curator",
+                island_focus: "Asia-Pacific",
+                contact_link: "#",
+                description: "Connects you with authentic, high-quality, non-resort stays across Pacific islands."
+            },
+            {
+                name: "Deep Blue Adventures",
+                role: "Experience & Tour Operator",
+                island_focus: "All Islands",
+                contact_link: "#",
+                description: "Specialized in eco-friendly tours, diving, and unique local island experiences."
+            }
+        ];
+
+        const partnersContainer = document.getElementById('partners-container');
+
+        // Função para renderizar os cards dos parceiros
+        function renderPartners() {
+            partnersContainer.innerHTML = ''; // Limpa antes de renderizar
+
+            partnersData.forEach(partner => {
+                const partnerCard = document.createElement('div');
+                partnerCard.classList.add('partner-card-item');
+                
+                partnerCard.innerHTML = `
+                    <div class="partner-icon-role">
+                        <i class="fas fa-user-circle partner-icon"></i>
+                        <span class="partner-role-tag">${partner.role}</span>
+                    </div>
+                    <h3>${partner.name}</h3>
+                    <span class="partner-focus">Focus: ${partner.island_focus}</span>
+                    <p class="partner-description">${partner.description}</p>
+                    <a href="${partner.contact_link}" class="partner-contact-btn">Contact Partner</a>
+                `;
+
+                partnersContainer.appendChild(partnerCard);
+            });
+        }
+
+        // Chama a função ao carregar a página
+        document.addEventListener('DOMContentLoaded', renderPartners);
+
+    </script>
+
+     <script type="text/javascript">
+        const menuBtn = document.querySelector(".menu-btn")
+        const navigation = document.querySelector(".navigation")
+
+
+        menuBtn.addEventListener("click", () => {
+            menuBtn.classList.toggle("active");
+            navigation.classList.toggle("active");
+        })
+
+
+    </script>
+
+</body>
+</html>

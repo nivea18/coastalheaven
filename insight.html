@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INSIGHT</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+     <header>
+      <a href="index.html"><img src="images.2/logooo.png" alt=""></a> 
+        <div class="menu-btn"></div>
+        <div class="navigation">
+            <div class="navigation-items">
+                <a href="home.html">HOME</a>
+                 <a href="about.html">ABOUT</a>
+                  <a href="explore.html">EXPLORE</a>
+                    <a href="contact.html">CONTACT</a>
+                      <a href="insight.html">INSIGHT</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        
+        <section class="insight-hero">
+            <div class="container">
+                <div class="hero-content-insight">
+                    <h1>THE INSIGHT</h1>
+                    <p class="subtitle">Access exclusive travel guides, and authentic reviews from the traveler community.</p>
+                    <a href="#community-reviews" class="cta-button secondary">Explore Reviews</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="travel-guides">
+            <div class="container">
+                <h2>Exclusive Travel Guides</h2>
+                <p class="section-description">Learn local secrets with our detailed guides created by experienced travelers.</p>
+
+                <div class="guides-grid">
+                    <article class="guide-card">
+                        <img src="https://anemagrecia.com/wp-content/uploads/2025/03/AG-Santorini-01-1.webp" alt="Santorini Guide" class="guide-img">
+                        <h3>The Best of Santorini in 7 Days</h3>
+                        <p>Discover the most secret views, the best restaurants, and the art of watching the sunset in Oia without the crowds.</p>
+                        <span class="guide-author">Por: Ana G. | 📅 Jun 2024</span>
+                    </article>
+
+                    <article class="guide-card">
+                        <img src="https://www.girlsthatscuba.com/wp-content/uploads/2022/07/Scuba-diving-in-Fiji.jpg" alt="Fiji Guide" class="guide-img">
+                        <h3>Diving and Adventure in Fiji</h3>
+                        <p>A 10-day itinerary exploring the best dive spots, cultural interactions, and untouched beaches of Viti Levu.</p>
+                        <span class="guide-author">Por: Bruno C. | 📅 Abr 2024</span>
+                    </article>
+
+                    <article class="guide-card">
+                        <img src="https://coronislands.com/wp-content/uploads/2020/04/ae224f79-4860-4e23-a877-6f50658d345b-1024x590.jpg" alt="Palawan Guide" class="guide-img">
+                        <h3>Palawan: The Hidden Paradise</h3>
+                        <p>How to travel on a budget, find the best lagoons, and enjoy authentic Filipino cuisine.</p>
+                        <span class="guide-author">Por: Sofia M. | 📅 Mar 2024</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="community-reviews" class="community-reviews">
+            <div class="container">
+                <h2>Authentic Community Reviews</h2>
+                <p class="section-description">What other travelers are saying about their recent stays and island experiences.</p>
+                
+                <div id="reviews-container" class="reviews-grid">
+                    </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container-foot">
+            <p>&copy; 2025 Coastal Heaven. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dados fictícios das reviews da comunidade
+        const reviewsData = [
+            {
+                island: "Bora Bora",
+                rating: 5,
+                text: "Amazing stay! The turquoise sea is even more beautiful in person. Tip: Rent a bike to explore the island in a day.",
+                author: "Paul A.",
+                date: "12/07/2025"
+            },
+            {
+                island: "Maldives",
+                rating: 4,
+                text: "The resort was spotless, but the cost of living is very high. I recommend the night dive — a truly unique experience!",
+                author: "Laura V.",
+                date: "05/06/2025"
+            },
+            {
+                island: "Ibiza",
+                rating: 5,
+                text: "It’s not just about parties! The northern beaches are peaceful, and the local cuisine is spectacular. I’d go back tomorrow.",
+                author: "Mike R.",
+                date: "20/05/2025"
+            },
+            {
+                island: "Kauai",
+                rating: 4,
+                text: "Pure nature! The hike to the Na Pali Coast is tough, but the view was worth every drop of sweat. Be ready for rain.",
+                author: "Mariana L.",
+                date: "01/04/2025"
+            }
+        ];
+
+        const reviewsContainer = document.getElementById('reviews-container');
+
+        // criar o HTML de uma estrela
+        function createRatingStars(rating) {
+            let starsHtml = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= rating) {
+                    starsHtml += '<i class="fas fa-star filled"></i>'; // Estrela preenchida
+                } else {
+                    starsHtml += '<i class="fas fa-star"></i>'; // Estrela vazia
+                }
+            }
+            return `<div class="rating">${starsHtml}</div>`;
+        }
+
+        // renderizar as reviews
+        function renderReviews() {
+            reviewsContainer.innerHTML = ''; // Limpa antes de renderizar
+
+            reviewsData.forEach(review => {
+                const reviewCard = document.createElement('div');
+                reviewCard.classList.add('review-card');
+                
+                reviewCard.innerHTML = `
+                    <h3><i class="fas fa-map-marker-alt"></i> ${review.island}</h3>
+                    ${createRatingStars(review.rating)}
+                    <p class="review-text">"${review.text}"</p>
+                    <p class="review-meta">— ${review.author} em ${review.date}</p>
+                `;
+
+                reviewsContainer.appendChild(reviewCard);
+            });
+        }
+
+        // Chama a função ao carregar a página
+        document.addEventListener('DOMContentLoaded', renderReviews);
+
+    </script>
+
+     <script type="text/javascript">
+        const menuBtn = document.querySelector(".menu-btn")
+        const navigation = document.querySelector(".navigation")
+
+
+        menuBtn.addEventListener("click", () => {
+            menuBtn.classList.toggle("active");
+            navigation.classList.toggle("active");
+        })
+
+
+    </script>
+
+</body>
+</html>
